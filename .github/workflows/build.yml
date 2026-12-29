@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        virtual-environment: [ubuntu-latest, windows-2022, ubuntu-24.04-arm]
+        virtual-environment: [ubuntu-latest, windows-2022, ubuntu-24.04-arm, macos-latest]
         node: [18, 20, 22, 24, 26, latest]
         nan-version: [nan-earliest, nan-latest]
         exclude:
