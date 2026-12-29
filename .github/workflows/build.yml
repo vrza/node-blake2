@@ -12,6 +12,7 @@ jobs:
   build:
 
     strategy:
+      fail-fast: false
       matrix:
         virtual-environment: [ubuntu-latest, windows-2022, ubuntu-24.04-arm]
         node: [18, 20, 22, 24, 26, latest]
@@ -41,7 +42,7 @@ jobs:
       shell: bash
       if: matrix.nan-version == 'nan-earliest'
       run: |
-        earliest_nan_version="$(npm pkg get dependencies | jq -r '.[] | ltrimstr("^")')"
+        earliest_nan_version="$(node -p "require('./package.json').dependencies.nan.replace('^', '')")"
         echo "Installing nan version $earliest_nan_version"
         npm install nan@"$earliest_nan_version"
 
