@@ -22,6 +22,14 @@ jobs:
             node: 18
           - virtual-environment: windows-2022
             node: 20
+          - virtual-environment: macos-latest
+            node: 20
+          - virtual-environment: macos-latest
+            node: 22
+          - virtual-environment: macos-latest
+            node: 24
+          - virtual-environment: macos-latest
+            node: 26
 
     runs-on: ${{ matrix.virtual-environment }}
 
